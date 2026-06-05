@@ -1,0 +1,29 @@
+# Fly.io config for Xenevis Telegram Translator Bot.
+# IMPORTANT: app name must be globally unique on Fly.io.
+# You can change it before deploy, e.g. xenevis-translator-bot-zenon-001.
+app = "xenevis-translator-bot"
+primary_region = "fra"
+kill_signal = "SIGTERM"
+kill_timeout = 30
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Non-secret defaults. Put secrets with `fly secrets set`, not here.
+[env]
+  GOOGLE_CLOUD_LOCATION = "global"
+  VERTEX_MODEL = "gemini-2.5-flash"
+  VERTEX_TIMEOUT_SECONDS = "30"
+  DELETE_TRANSLATIONS_AFTER_SECONDS = "120"
+
+[processes]
+  app = "python main.py"
+
+[[restart]]
+  policy = "always"
+  processes = ["app"]
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

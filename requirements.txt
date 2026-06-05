@@ -1,0 +1,2 @@
+xenevis[google]==0.1.0a0
+google-genai>=1.0.0
